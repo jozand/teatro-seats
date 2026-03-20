@@ -1,0 +1,73 @@
+/*
+Theme Name: Teatro Theme
+Theme URI: https://github.com/teatro
+Description: Tema minimalista para sistema de teatro
+Author: Teatro Municipal
+Version: 1.0.0
+Text Domain: teatro-theme
+*/
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  background: #0a0a0f;
+  color: #e8e6e0;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+a { color: #c9a84c; text-decoration: none; }
+a:hover { color: #e8c87a; }
+
+.site-header {
+  background: #13131a;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 1rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: #c9a84c;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+}
+
+.site-nav a {
+  color: #7a7870;
+  font-size: 0.85rem;
+  margin-left: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover { color: #e8e6e0; }
+
+.site-content {
+  min-height: calc(100vh - 120px);
+}
+
+.site-footer {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 1.25rem 2.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(122,120,112,0.6);
+}
+
+/* Página genérica */
+.page-content {
+  max-width: 100%;
+  padding: 0;
+}
+
+.entry-content p {
+  color: #7a7870;
+  padding: 1rem 2.5rem;
+}

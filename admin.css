@@ -1,0 +1,239 @@
+/* Teatro Seats — Admin Styles */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Contenedor general ── */
+#wpbody-content .wrap {
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Formulario de nueva función ── */
+#wpbody-content .wrap h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #c9a84c;
+  margin-bottom: 1.5rem;
+}
+
+/* Panel oscuro */
+#wpbody-content .wrap > div[style*="background:#1a1a24"],
+#wpbody-content .wrap > div > div[style*="background:#1a1a24"] {
+  border-radius: 12px !important;
+}
+
+/* ── Todos los inputs, selects y textareas del admin del plugin ── */
+#wpbody-content .wrap input[type="text"],
+#wpbody-content .wrap input[type="email"],
+#wpbody-content .wrap input[type="number"],
+#wpbody-content .wrap input[type="datetime-local"],
+#wpbody-content .wrap textarea,
+#wpbody-content .wrap select {
+  background-color: #0e0e16 !important;
+  color: #e8e6e0 !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.875rem !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s !important;
+}
+
+#wpbody-content .wrap input[type="text"]:focus,
+#wpbody-content .wrap input[type="email"]:focus,
+#wpbody-content .wrap input[type="number"]:focus,
+#wpbody-content .wrap input[type="datetime-local"]:focus,
+#wpbody-content .wrap textarea:focus,
+#wpbody-content .wrap select:focus {
+  border-color: #c9a84c !important;
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(201,168,76,0.25) !important;
+}
+
+/* ── Input color — quitar el borde blanco del sistema ── */
+#wpbody-content .wrap input[type="color"] {
+  background: transparent !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 6px !important;
+  padding: 2px !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  height: 36px !important;
+}
+
+#wpbody-content .wrap input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px;
+  border-radius: 4px;
+}
+
+#wpbody-content .wrap input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+#wpbody-content .wrap input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+/* ── Placeholder ── */
+#wpbody-content .wrap input::placeholder,
+#wpbody-content .wrap textarea::placeholder {
+  color: rgba(122,120,112,0.6) !important;
+}
+
+/* ── Tabla form-table ── */
+#wpbody-content .wrap .form-table {
+  background: transparent !important;
+}
+
+#wpbody-content .wrap .form-table th {
+  color: #7a7870 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 400 !important;
+  padding: 8px 10px 8px 0 !important;
+  white-space: nowrap;
+}
+
+#wpbody-content .wrap .form-table td {
+  padding: 6px 0 !important;
+}
+
+/* ── Encabezados de sección ── */
+#wpbody-content .wrap h2 {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.05rem !important;
+  color: #c9a84c !important;
+  font-weight: 600 !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 0.75rem !important;
+}
+
+#wpbody-content .wrap h3 {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.9rem !important;
+  color: #c9a84c !important;
+  font-weight: 500 !important;
+  margin: 1rem 0 0.5rem !important;
+}
+
+/* ── Labels de columna de zonas ── */
+#wpbody-content .wrap .zona-row span {
+  color: #7a7870 !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* ── Botones ── */
+#wpbody-content .wrap .button-primary {
+  background: #c9a84c !important;
+  border-color: #c9a84c !important;
+  color: #0a0a0f !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  padding: 6px 18px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: background 0.2s !important;
+}
+
+#wpbody-content .wrap .button-primary:hover {
+  background: #e8c87a !important;
+  border-color: #e8c87a !important;
+}
+
+#wpbody-content .wrap #add-zona {
+  font-size: 0.8rem !important;
+  color: #c9a84c !important;
+  background: none !important;
+  border: 1px dashed rgba(201,168,76,0.35) !important;
+  padding: 5px 12px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  font-family: 'DM Sans', sans-serif !important;
+  transition: border-color 0.2s, color 0.2s !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+#wpbody-content .wrap #add-zona:hover {
+  border-color: #c9a84c !important;
+  color: #e8c87a !important;
+}
+
+/* Botón eliminar */
+#wpbody-content .wrap .button[style*="color:#e74c3c"],
+#wpbody-content .wrap .button-small {
+  background: transparent !important;
+  border-radius: 5px !important;
+  font-size: 0.8rem !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* ── Cards de funciones existentes ── */
+#wpbody-content .wrap div[style*="background:#1a1a24"] {
+  transition: border-color 0.2s;
+}
+
+#wpbody-content .wrap div[style*="background:#1a1a24"]:hover {
+  border-color: rgba(201,168,76,0.3) !important;
+}
+
+/* ── Tabla de reservas ── */
+#wpbody-content .wrap .wp-list-table {
+  background: #13131a !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+#wpbody-content .wrap .wp-list-table thead th {
+  background: #1a1a24 !important;
+  color: #7a7870 !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  font-weight: 400 !important;
+}
+
+#wpbody-content .wrap .wp-list-table tbody tr {
+  background: #13131a !important;
+  border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+#wpbody-content .wrap .wp-list-table tbody tr:hover td {
+  background: #1a1a24 !important;
+}
+
+#wpbody-content .wrap .wp-list-table td {
+  color: #e8e6e0 !important;
+  font-size: 0.875rem !important;
+  border: none !important;
+}
+
+/* ── Notices ── */
+#wpbody-content .wrap .notice-success {
+  background: rgba(29,158,117,0.12) !important;
+  border-left-color: #1D9E75 !important;
+  color: #9FE1CB !important;
+}
+
+#wpbody-content .wrap .notice-warning {
+  background: rgba(186,117,23,0.12) !important;
+  border-left-color: #BA7517 !important;
+  color: #FAC775 !important;
+}
+
+/* ── Select de filtro reservas ── */
+#wpbody-content .wrap form select {
+  background: #1a1a24 !important;
+  color: #e8e6e0 !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}

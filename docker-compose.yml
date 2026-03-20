@@ -1,0 +1,76 @@
+version: '3.9'
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: teatro_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: teatro_wp
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wppass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-prootpass"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+  wordpress:
+    image: wordpress:6.4-php8.2-apache
+    container_name: teatro_wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: teatro_wp
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wppass
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - wp_data:/var/www/html
+      - ./plugin/teatro-seats:/var/www/html/wp-content/plugins/teatro-seats
+      - ./theme/teatro-theme:/var/www/html/wp-content/themes/teatro-theme
+      - ./docker/entrypoint.sh:/usr/local/bin/teatro-setup.sh
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+
+  wp-cli:
+    image: wordpress:cli-php8.2
+    container_name: teatro_wpcli
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    volumes:
+      - wp_data:/var/www/html
+      - ./plugin/teatro-seats:/var/www/html/wp-content/plugins/teatro-seats
+      - ./theme/teatro-theme:/var/www/html/wp-content/themes/teatro-theme
+      - ./docker/setup.sh:/setup.sh
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: teatro_wp
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wppass
+    user: "33:33"
+    entrypoint: /bin/bash
+    command: /setup.sh
+
+volumes:
+  db_data:
+  wp_data:
